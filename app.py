@@ -83,7 +83,6 @@ if uploaded_file:
         filenames[idx].replace("\\\\?\\", ""),
         os.path.dirname(os.path.abspath(__file__))
 )
-        
         img_path = img_path.replace("\\\\?\\", "")
         img_path = img_path.replace("\\", "/")
 
