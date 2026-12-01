@@ -79,10 +79,13 @@ if uploaded_file:
     cols = st.columns(2)
 
     for i, idx in enumerate(indices[0][1:3]):
-        img_path = filenames[idx]
-
-        if img_path.startswith("\\\\?\\"):
-            img_path = img_path[4:]
+        img_path = os.path.relpath(
+        filenames[idx].replace("\\\\?\\", ""),
+        os.path.dirname(os.path.abspath(__file__))
+)
+        
+        img_path = img_path.replace("\\\\?\\", "")
+        img_path = img_path.replace("\\", "/")
 
         recommended_image = Image.open(img_path).convert("RGB")
 
