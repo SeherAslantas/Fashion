@@ -78,19 +78,17 @@ if uploaded_file:
 
     cols = st.columns(2)
 
-    for i, idx in enumerate(indices[0][1:3]):
-        img_path = os.path.relpath(
-        filenames[idx].replace("\\\\?\\", ""),
-        os.path.dirname(os.path.abspath(__file__))
-)
-        img_path = img_path.replace("\\\\?\\", "")
-        img_path = img_path.replace("\\", "/")
+   for i, idx in enumerate(indices[0][1:3]):
+    img_path = filenames[idx].replace("\\\\?\\", "")
+    img_path = img_path.replace("\\", "/")
 
-        recommended_image = Image.open(img_path).convert("RGB")
+    marker = "de18b-women-fashion/"
+    img_path = marker + img_path.split(marker, 1)[1]
 
-        with cols[i]:
-            st.image(recommended_image, use_container_width=True)
-            st.caption(f"Distance: {distance[0][i+1]:.3f}")
+    recommended_image = Image.open(img_path).convert("RGB")
 
+    with cols[i]:
+        st.image(recommended_image, use_container_width=True)
+        st.caption(f"Distance: {distance[0][i+1]:.3f}")
 else:
     st.info("Please upload a fashion image.")
