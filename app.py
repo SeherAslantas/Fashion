@@ -79,7 +79,7 @@ if uploaded_file:
     cols = st.columns(2)
 
     for i, idx in enumerate(indices[0][1:3]):
-        img_path = filenames[idx]
+        img_path = os.path.join("de18b-women-fashion", os.path.basename(filenames[idx]))
 
         if img_path.startswith("\\\\?\\"):
             img_path = img_path[4:]
