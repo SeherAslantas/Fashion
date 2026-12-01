@@ -80,6 +80,7 @@ if uploaded_file:
 
     for i, idx in enumerate(indices[0][1:3]):
         img_path = filenames[idx]
+        st.write("Görsel yolu:", img_path)
         img_path = img_path.replace("\\\\?\\", "")
         img_path = img_path.replace("\\", "/")
 
